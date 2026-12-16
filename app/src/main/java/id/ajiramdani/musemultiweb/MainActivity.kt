@@ -43,7 +43,7 @@ class MainActivity : Activity() {
 
         urlInput = EditText(this).apply {
             hint = "https://alamat-website-muse"
-            singleLine = true
+            setSingleLine(true)
             setText(prefs.getString("url", ""))
             inputType = android.text.InputType.TYPE_CLASS_TEXT or
                 android.text.InputType.TYPE_TEXT_VARIATION_URI
