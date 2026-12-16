@@ -1,3 +1,4 @@
+
 name: Build EZ Muse APK
 
 on:
@@ -30,8 +31,22 @@ jobs:
       - name: Build APK
         run: gradle assembleDebug
 
+      - name: Verify APK exists
+        run: |
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          ls -lh app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Verify APK package
+        run: |
+          $ANDROID_HOME/build-tools/35.0.0/aapt dump badging app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Verify APK signature
+        run: |
+          $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose app/build/outputs/apk/debug/app-debug.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: EZ-Muse-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          
